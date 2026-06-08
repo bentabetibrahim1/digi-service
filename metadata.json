@@ -1,0 +1,6 @@
+{
+  "name": "Digi Service",
+  "description": "منتجات رقمية موثوقة - اشترِ بأمان — تتبّع طلبك — استلم منتجك فوراً",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

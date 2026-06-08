@@ -1,0 +1,57 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "The profile of an authenticated customer or admin",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The unique user identifier matching Firebase Auth UID" },
+        "name": { "type": "string", "description": "Display name of the user" },
+        "email": { "type": "string", "description": "The email address of the user" },
+        "role": { "type": "string", "enum": ["user", "admin"], "description": "Access level role of the user" },
+        "phone": { "type": "string", "description": "Contact number" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp when the user account profile was created" }
+      },
+      "required": ["uid", "name", "email", "role"]
+    },
+    "Order": {
+      "title": "Product Order",
+      "description": "An order representing buyer details, purchased products, payment info, and processing status",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique auto-generated ID of the order" },
+        "orderId": { "type": "string", "description": "A shorter human-readable random code for receipt tracking (e.g. DIGI-8941)" },
+        "userId": { "type": "string", "description": "Optional user UID associated with the order if they were registered and logged in" },
+        "items": {
+          "type": "array",
+          "description": "List of items purchased"
+        },
+        "totalAmount": { "type": "number", "description": "Total purchase price in Algerian Dinars (DZD)" },
+        "paymentMethod": { "type": "string", "enum": ["on_delivery", "baridimob", "cc"], "description": "Chosen payment engine" },
+        "status": { "type": "string", "enum": ["pending", "completed", "cancelled"], "description": "Fulfillment status of the order" },
+        "buyerDetails": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string", "description": "The full name of the buyer for delivery/communication" },
+            "phone": { "type": "string", "description": "Mobile number of the buyer" },
+            "wilaya": { "type": "string", "description": "The province or state (Wilaya) of residence in Algeria" }
+          },
+          "required": ["name", "phone", "wilaya"]
+        },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp in Firestore format" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Last modified timestamp in Firestore format" }
+      },
+      "required": ["orderId", "items", "totalAmount", "paymentMethod", "status", "buyerDetails", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Registered consumer or administrator profile"
+    },
+    "/orders/{orderId}": {
+      "schema": "Order",
+      "description": "Purchase transaction records"
+    }
+  }
+}
